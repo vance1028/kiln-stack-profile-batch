@@ -1,0 +1,183 @@
+{
+  "parameters": {
+    "array": {
+      "one": 1,
+      "at": 18,
+      "windowEnd": 46,
+      "warmup": 4,
+      "lowerRun": 14,
+      "deepRun": 16
+    },
+    "old": {
+      "certifiedDepth": [
+        0
+      ],
+      "needed": [
+        1,
+        2
+      ],
+      "partial": true
+    },
+    "next": {
+      "depths": [
+        0,
+        2
+      ],
+      "cutoff": 51,
+      "partial": true
+    },
+    "condition": {
+      "warmLimit": [
+        31,
+        36
+      ],
+      "allowGap": 4
+    },
+    "accepted": {
+      "upper": [
+        0
+      ],
+      "certified": true,
+      "nextIndependent": [
+        0
+      ]
+    },
+    "present": {
+      "A3": [
+        0,
+        1,
+        2
+      ],
+      "B7": [
+        0,
+        1,
+        2
+      ]
+    },
+    "run": {
+      "requestedAt": 18,
+      "pickupAt": 43,
+      "reposition": 3,
+      "nextDelayAllowed": 15
+    }
+  },
+  "devices": [
+    [
+      "summary",
+      "line",
+      5
+    ],
+    [
+      "array",
+      "binary",
+      12
+    ],
+    [
+      "rack-tag",
+      "udp",
+      6
+    ],
+    [
+      "handoff",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      2,
+      "rack-tag",
+      "mount",
+      {
+        "rack": "R1",
+        "array": "P3",
+        "depths": [
+          0
+        ],
+        "since": 2,
+        "observed": true
+      }
+    ],
+    [
+      6,
+      "summary",
+      "sample",
+      {
+        "probe": "g1",
+        "rack": "R1",
+        "depth": 0,
+        "from": 2,
+        "to": 6,
+        "lo": 31.5,
+        "hi": 35.1
+      }
+    ],
+    [
+      9,
+      "rack-tag",
+      "door",
+      {
+        "drawer": "r1",
+        "state": "open",
+        "at": 9
+      }
+    ],
+    [
+      15,
+      "array",
+      "sample",
+      {
+        "probe": "P3",
+        "rack": "R1",
+        "depth": 1,
+        "from": 11,
+        "to": 14,
+        "lo": 29,
+        "hi": 33.6
+      }
+    ],
+    [
+      17,
+      "handoff",
+      "handoff",
+      {
+        "unit": "A3",
+        "range": [
+          0
+        ],
+        "who": "shift-a",
+        "stage": "held",
+        "witness": true
+      }
+    ],
+    [
+      21,
+      "rack-tag",
+      "mount",
+      {
+        "rack": "R2",
+        "array": "P3",
+        "depths": [
+          0,
+          2
+        ],
+        "since": 21,
+        "observed": false
+      }
+    ],
+    [
+      28,
+      "summary",
+      "sample",
+      {
+        "probe": "g2",
+        "rack": "R2",
+        "depth": 0,
+        "from": 22,
+        "to": 28,
+        "lo": 32,
+        "hi": 35.5
+      }
+    ]
+  ]
+}
