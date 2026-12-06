@@ -59,6 +59,20 @@
       "pickupAt": 43,
       "reposition": 3,
       "nextDelayAllowed": 15
+    },
+    "depthLagMins": {
+      "0": [
+        0,
+        1
+      ],
+      "1": [
+        1,
+        3
+      ],
+      "2": [
+        2,
+        5
+      ]
     }
   },
   "devices": [
