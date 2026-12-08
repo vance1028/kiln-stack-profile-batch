@@ -1,0 +1,21 @@
+{
+  "controller": 40007,
+  "devices": {
+    "summary": {
+      "port": 40899,
+      "mode": "line"
+    },
+    "array": {
+      "port": 34413,
+      "mode": "binary"
+    },
+    "rack-tag": {
+      "port": 53749,
+      "mode": "udp"
+    },
+    "handoff": {
+      "port": 44237,
+      "mode": "binary"
+    }
+  }
+}

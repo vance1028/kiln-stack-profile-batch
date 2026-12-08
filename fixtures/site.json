@@ -1,0 +1,48 @@
+{
+  "policy": "next-priority",
+  "orders": [
+    {
+      "id": "O-OLD",
+      "label": "既有旧组订单（A3 两排中的上排）",
+      "units": ["A3"],
+      "rack": "R1",
+      "requiredDepths": [0, 1, 2],
+      "acceptsSegmented": true,
+      "priority": 10,
+      "pickupAt": null,
+      "cutoff": null,
+      "preAccepted": [
+        { "unit": "A3", "depth": 0, "basis": "已发布合格区 accepted.upper=[0] 且 shift-a 带见证交接", "probe": "g1" }
+      ]
+    },
+    {
+      "id": "O-NEXT",
+      "label": "下班新到订单（B7，要求整架独立核定）",
+      "units": ["B7"],
+      "rack": "R2",
+      "requiredDepths": [0, 2],
+      "acceptsSegmented": true,
+      "priority": 5,
+      "pickupAt": 43,
+      "cutoff": 51,
+      "preAccepted": [
+        { "unit": "B7", "depth": 0, "basis": "现场参数 accepted.nextIndependent=[0]：R2 顶层有独立边缘盒探针 g2", "probe": "g2" }
+      ]
+    }
+  ],
+  "units": {
+    "A3": { "rack": "R1", "depths": [0, 1, 2] },
+    "B7": { "rack": "R2", "depths": [0, 1, 2] }
+  },
+  "drawerMap": { "r1": "R1", "r2": "R2" },
+  "occlusion": [
+    {
+      "id": "OC-R1-INNER",
+      "rack": "R1",
+      "depths": [1, 2],
+      "placedAt": 0,
+      "removedAt": null,
+      "note": "合成遮挡片挡住 R1 内层回风，固定温度只见顶层 g1；1/2 层必须由可移动阵列实测"
+    }
+  ]
+}

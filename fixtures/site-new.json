@@ -1,0 +1,32 @@
+{
+  "policy": "priority",
+  "orders": [
+    {
+      "id": "O-NEW",
+      "label": "下一次办理：新试件 C1 整架独立核定（新现场配置）",
+      "units": ["C1"],
+      "rack": "R3",
+      "requiredDepths": [0, 1, 2],
+      "acceptsSegmented": false,
+      "priority": 10,
+      "pickupAt": 78,
+      "cutoff": 84
+    }
+  ],
+  "units": {
+    "C1": { "rack": "R3", "depths": [0, 1, 2] }
+  },
+  "drawerMap": { "r3": "R3" },
+  "occlusion": [
+    {
+      "id": "OC3",
+      "rack": "R3",
+      "depths": [1, 2],
+      "placedAt": 2,
+      "note": "新批次合成遮挡片：内层 [1,2] 处在遮挡状态，只有调入阵列可补测"
+    }
+  ],
+  "config": {
+    "revision": "cfg-r1"
+  }
+}

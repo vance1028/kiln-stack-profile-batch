@@ -1,0 +1,2696 @@
+{
+  "ok": true,
+  "fatal": null,
+  "baseDir": "/workspace/data/scenario/final-check",
+  "elapsedMs": 3709,
+  "checks": [
+    {
+      "name": "t2 置架/t6 顶层概览/t9 开门/t15 深读/t17 交接全部入库",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A3 顶层 D0 已被带见证交接办理（released 冻结）",
+      "ok": true,
+      "detail": {
+        "kind": "handoff",
+        "id": null,
+        "eid": "evt_9c5c53a428ec",
+        "at": 17,
+        "by": "shift-a",
+        "stage": "held"
+      }
+    },
+    {
+      "name": "g1 对 R1/D0 的 [2,6] 区间 31.5–35.1 落在 [31,36]",
+      "ok": true,
+      "detail": {
+        "eid": "evt_a7734523d2e5",
+        "seq": 17,
+        "source": "summary",
+        "probe": "g1",
+        "rack": "R1",
+        "depth": 0,
+        "from": 2,
+        "to": 6,
+        "lo": 31.5,
+        "hi": 35.1,
+        "at": 6,
+        "inBand": true,
+        "breaches": [],
+        "acceptanceUsable": true,
+        "unusableReasons": [],
+        "episodeId": null,
+        "channelState": "fixed",
+        "provenance": {
+          "device": "summary",
+          "boot": 5,
+          "position": 1
+        }
+      }
+    },
+    {
+      "name": "t9 R1 开门未关闭形成扰动区间",
+      "ok": true,
+      "detail": {
+        "rack": "R1",
+        "start": 9,
+        "end": null,
+        "ref": "evt_23fe93341638",
+        "stillOpen": true
+      }
+    },
+    {
+      "name": "P3 在 R1/D1 的 [11,14] 实值 29.0–33.6 被判定越下限且深度通道未启用",
+      "ok": true,
+      "detail": {
+        "eid": "evt_2d980d1d0f09",
+        "seq": 16,
+        "source": "array",
+        "probe": "P3",
+        "rack": "R1",
+        "depth": 1,
+        "from": 11,
+        "to": 14,
+        "lo": 29,
+        "hi": 33.6,
+        "at": 15,
+        "inBand": false,
+        "breaches": [
+          {
+            "side": "low",
+            "value": 29,
+            "limit": 31
+          }
+        ],
+        "acceptanceUsable": false,
+        "unusableReasons": [
+          "depth-not-enabled-by-placement"
+        ],
+        "episodeId": "EP-evt_f16705",
+        "channelState": "scan-unconfigured",
+        "provenance": {
+          "device": "array",
+          "boot": 12,
+          "position": 1
+        }
+      }
+    },
+    {
+      "name": "旧组 D1 不能凭该扫描闭合（breached，需重新补测）",
+      "ok": true,
+      "detail": "breached"
+    },
+    {
+      "name": "旧组 D2 当时无任何实值（none）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "决策时刻 t18 阵列尚未换位：R1 旧 episode 仍开放，滞后边界待实际换位后保留",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "下一单优先：18+摆放3=21 置架，暖机至25，D2 读数16分至41，赶在下架43前（余2）",
+      "ok": true,
+      "detail": {
+        "kind": "next",
+        "orderId": "O-NEXT",
+        "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+        "unit": "B7",
+        "rack": "R2",
+        "toRack": "R2",
+        "targetRack": "R2",
+        "depths": [
+          2
+        ],
+        "phase": "initial",
+        "decideAt": 18,
+        "placementMinutes": 3,
+        "warmupMinutes": 4,
+        "workloadMinutes": 16,
+        "placementAt": 21,
+        "warmupEnd": 25,
+        "readingStart": 25,
+        "readingEnd": 41,
+        "windowEnd": 46,
+        "feasibleWindow": true,
+        "pickupAt": 43,
+        "cutoff": 51,
+        "slackPickup": 2,
+        "feasible": true,
+        "constraints": [],
+        "covers": [
+          {
+            "unit": "B7",
+            "depth": 2,
+            "status": "none",
+            "requiredMinutes": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "下一单优先时旧组余段若等阵列折返，最早 64 分才能读完，窗口46已关 → 只能等新覆盖",
+      "ok": true,
+      "detail": {
+        "kind": "old",
+        "orderId": "O-OLD",
+        "orderLabel": "既有旧组订单（A3 两排中的上排）",
+        "unit": "A3",
+        "rack": "R1",
+        "toRack": "R1",
+        "targetRack": "R1",
+        "depths": [
+          1,
+          2
+        ],
+        "phase": "initial",
+        "decideAt": 41,
+        "placementMinutes": 3,
+        "warmupMinutes": 4,
+        "workloadMinutes": 16,
+        "placementAt": 44,
+        "warmupEnd": 48,
+        "readingStart": 48,
+        "readingEnd": 64,
+        "windowEnd": 46,
+        "feasibleWindow": false,
+        "pickupAt": null,
+        "cutoff": null,
+        "slackPickup": null,
+        "feasible": false,
+        "constraints": [
+          "读数结束 64 晚于阵列窗口 46"
+        ],
+        "covers": [
+          {
+            "unit": "A3",
+            "depth": 1,
+            "status": "breached",
+            "requiredMinutes": 14
+          },
+          {
+            "unit": "A3",
+            "depth": 2,
+            "status": "none",
+            "requiredMinutes": 16
+          }
+        ],
+        "earliestAfterPrevious": 64,
+        "waitingReason": "若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时"
+      }
+    },
+    {
+      "name": "旧组优先：同架重摆内层通道同样 21 置架/25 暖机/41 读完 [1,2]",
+      "ok": true,
+      "detail": {
+        "kind": "old",
+        "orderId": "O-OLD",
+        "orderLabel": "既有旧组订单（A3 两排中的上排）",
+        "unit": "A3",
+        "rack": "R1",
+        "toRack": "R1",
+        "targetRack": "R1",
+        "depths": [
+          1,
+          2
+        ],
+        "phase": "initial",
+        "decideAt": 18,
+        "placementMinutes": 3,
+        "warmupMinutes": 4,
+        "workloadMinutes": 16,
+        "placementAt": 21,
+        "warmupEnd": 25,
+        "readingStart": 25,
+        "readingEnd": 41,
+        "windowEnd": 46,
+        "feasibleWindow": true,
+        "pickupAt": null,
+        "cutoff": null,
+        "slackPickup": null,
+        "feasible": true,
+        "constraints": [],
+        "covers": [
+          {
+            "unit": "A3",
+            "depth": 1,
+            "status": "breached",
+            "requiredMinutes": 14
+          },
+          {
+            "unit": "A3",
+            "depth": 2,
+            "status": "none",
+            "requiredMinutes": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "旧组优先时新单 D2 最早 64，错过下架43/截止51 → 新单只能办 D0 独立实物验收",
+      "ok": true,
+      "detail": {
+        "kind": "next",
+        "orderId": "O-NEXT",
+        "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+        "unit": "B7",
+        "rack": "R2",
+        "toRack": "R2",
+        "targetRack": "R2",
+        "depths": [
+          2
+        ],
+        "phase": "initial",
+        "decideAt": 41,
+        "placementMinutes": 3,
+        "warmupMinutes": 4,
+        "workloadMinutes": 16,
+        "placementAt": 44,
+        "warmupEnd": 48,
+        "readingStart": 48,
+        "readingEnd": 64,
+        "windowEnd": 46,
+        "feasibleWindow": false,
+        "pickupAt": 43,
+        "cutoff": 51,
+        "slackPickup": -21,
+        "feasible": false,
+        "constraints": [
+          "读数结束 64 晚于阵列窗口 46",
+          "读数结束 64 赶不上下架时点 43（余量 -21）",
+          "晚于验收截止 51"
+        ],
+        "covers": [
+          {
+            "unit": "B7",
+            "depth": 2,
+            "status": "none",
+            "requiredMinutes": 16
+          }
+        ],
+        "earliestAfterPrevious": 64,
+        "waitingReason": "若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时"
+      }
+    },
+    {
+      "name": "旧组分段凭据签发且自动关联 shift-a 见证扫码",
+      "ok": true,
+      "detail": [
+        {
+          "credentialId": "PK-20261208-001",
+          "at": 17,
+          "by": "shift-a",
+          "channel": "handoff-device",
+          "scanner": null,
+          "refEid": "evt_9c5c53a428ec",
+          "witness": true,
+          "autoLinked": true,
+          "eid": "evt_3637ed901a00",
+          "seq": 19,
+          "ts": "2026-12-08T06:25:16.854Z",
+          "kind": "scan"
+        }
+      ]
+    },
+    {
+      "name": "旧组 D1/D2 补测任务已开且保持开放",
+      "ok": true,
+      "detail": [
+        "RT-A3-D1-cfg-r1:open",
+        "RT-A3-D2-cfg-r1:open",
+        "RT-B7-D2-cfg-r1:open"
+      ]
+    },
+    {
+      "name": "阵列分配记录含完整时间账与挂载深度 [0,2]",
+      "ok": true,
+      "detail": {
+        "id": "ASG-0020",
+        "status": "sent",
+        "phase": "initial",
+        "policy": "next-priority",
+        "array": "P3",
+        "orderId": "O-NEXT",
+        "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+        "unit": "B7",
+        "fromRack": "R1",
+        "toRack": "R2",
+        "workDepths": [
+          2
+        ],
+        "mountDepths": [
+          0,
+          2
+        ],
+        "decideAt": 18,
+        "placementMinutes": 3,
+        "placementAt": 21,
+        "warmupMinutes": 4,
+        "warmupEnd": 25,
+        "readingStart": 25,
+        "readingEnd": 41,
+        "workloadMinutes": 16,
+        "windowEnd": 46,
+        "pickupAt": 43,
+        "cutoff": 51,
+        "slackPickup": 2,
+        "feasible": true,
+        "constraints": [],
+        "explanation": [
+          "决策时钟 18；阵列 P3 当前位于 R1（置架起点 2）。",
+          "按策略「下一单优先」：下班新到订单（B7，要求整架独立核定） → R2，需覆盖深度 [2]，最深读数跨度 16 分钟。",
+          "时间账：决策 18 + 实际摆放 3 = 置架 21；暖机 4（不计验收证据）→ 暖机结束 25；读数至 41。",
+          "距下架时点 43 余 2 分钟；阵列窗口结束 46。",
+          "本趟在同一工位的剩余摆放/暖机/读数跨度内可完成。",
+          "反向选择「旧组优先」时，下班新到订单（B7，要求整架独立核定） 的余段最早 64 才能读完，若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时。",
+          "两份订单不会被同时写成完成：只有实际取得暖机后在温区内的完整跨度并经引擎判定，才可出凭据；被让出的一方仅办理其独立已有的实物验收，余段重新计时。"
+        ],
+        "options": {
+          "next-priority": [
+            {
+              "kind": "next",
+              "orderId": "O-NEXT",
+              "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+              "unit": "B7",
+              "rack": "R2",
+              "toRack": "R2",
+              "targetRack": "R2",
+              "depths": [
+                2
+              ],
+              "phase": "initial",
+              "decideAt": 18,
+              "placementMinutes": 3,
+              "warmupMinutes": 4,
+              "workloadMinutes": 16,
+              "placementAt": 21,
+              "warmupEnd": 25,
+              "readingStart": 25,
+              "readingEnd": 41,
+              "windowEnd": 46,
+              "feasibleWindow": true,
+              "pickupAt": 43,
+              "cutoff": 51,
+              "slackPickup": 2,
+              "feasible": true,
+              "constraints": [],
+              "covers": [
+                {
+                  "unit": "B7",
+                  "depth": 2,
+                  "status": "none",
+                  "requiredMinutes": 16
+                }
+              ]
+            },
+            {
+              "kind": "old",
+              "orderId": "O-OLD",
+              "orderLabel": "既有旧组订单（A3 两排中的上排）",
+              "unit": "A3",
+              "rack": "R1",
+              "toRack": "R1",
+              "targetRack": "R1",
+              "depths": [
+                1,
+                2
+              ],
+              "phase": "initial",
+              "decideAt": 41,
+              "placementMinutes": 3,
+              "warmupMinutes": 4,
+              "workloadMinutes": 16,
+              "placementAt": 44,
+              "warmupEnd": 48,
+              "readingStart": 48,
+              "readingEnd": 64,
+              "windowEnd": 46,
+              "feasibleWindow": false,
+              "pickupAt": null,
+              "cutoff": null,
+              "slackPickup": null,
+              "feasible": false,
+              "constraints": [
+                "读数结束 64 晚于阵列窗口 46"
+              ],
+              "covers": [
+                {
+                  "unit": "A3",
+                  "depth": 1,
+                  "status": "breached",
+                  "requiredMinutes": 14
+                },
+                {
+                  "unit": "A3",
+                  "depth": 2,
+                  "status": "none",
+                  "requiredMinutes": 16
+                }
+              ],
+              "earliestAfterPrevious": 64,
+              "waitingReason": "若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时"
+            }
+          ],
+          "old-priority": [
+            {
+              "kind": "old",
+              "orderId": "O-OLD",
+              "orderLabel": "既有旧组订单（A3 两排中的上排）",
+              "unit": "A3",
+              "rack": "R1",
+              "toRack": "R1",
+              "targetRack": "R1",
+              "depths": [
+                1,
+                2
+              ],
+              "phase": "initial",
+              "decideAt": 18,
+              "placementMinutes": 3,
+              "warmupMinutes": 4,
+              "workloadMinutes": 16,
+              "placementAt": 21,
+              "warmupEnd": 25,
+              "readingStart": 25,
+              "readingEnd": 41,
+              "windowEnd": 46,
+              "feasibleWindow": true,
+              "pickupAt": null,
+              "cutoff": null,
+              "slackPickup": null,
+              "feasible": true,
+              "constraints": [],
+              "covers": [
+                {
+                  "unit": "A3",
+                  "depth": 1,
+                  "status": "breached",
+                  "requiredMinutes": 14
+                },
+                {
+                  "unit": "A3",
+                  "depth": 2,
+                  "status": "none",
+                  "requiredMinutes": 16
+                }
+              ]
+            },
+            {
+              "kind": "next",
+              "orderId": "O-NEXT",
+              "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+              "unit": "B7",
+              "rack": "R2",
+              "toRack": "R2",
+              "targetRack": "R2",
+              "depths": [
+                2
+              ],
+              "phase": "initial",
+              "decideAt": 41,
+              "placementMinutes": 3,
+              "warmupMinutes": 4,
+              "workloadMinutes": 16,
+              "placementAt": 44,
+              "warmupEnd": 48,
+              "readingStart": 48,
+              "readingEnd": 64,
+              "windowEnd": 46,
+              "feasibleWindow": false,
+              "pickupAt": 43,
+              "cutoff": 51,
+              "slackPickup": -21,
+              "feasible": false,
+              "constraints": [
+                "读数结束 64 晚于阵列窗口 46",
+                "读数结束 64 赶不上下架时点 43（余量 -21）",
+                "晚于验收截止 51"
+              ],
+              "covers": [
+                {
+                  "unit": "B7",
+                  "depth": 2,
+                  "status": "none",
+                  "requiredMinutes": 16
+                }
+              ],
+              "earliestAfterPrevious": 64,
+              "waitingReason": "若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时"
+            }
+          ]
+        },
+        "note": null,
+        "at": 18,
+        "eid": "evt_88b373accd1f",
+        "seq": 25,
+        "ts": "2026-12-08T06:25:16.898Z",
+        "kind": "assignment",
+        "dispatchedAt": 18,
+        "update": true
+      }
+    },
+    {
+      "name": "真实设备请求到达台架（array=array-assignment, rack-tag=placement-intent）",
+      "ok": true,
+      "detail": [
+        "array:array-assignment",
+        "rack-tag:placement-intent"
+      ]
+    },
+    {
+      "name": "两条设备请求均收到 received 回执",
+      "ok": true,
+      "detail": [
+        "ASG-0020-array:sent",
+        "ASG-0020-array:acked",
+        "ASG-0020-rack-tag:sent",
+        "ASG-0020-rack-tag:acked"
+      ]
+    },
+    {
+      "name": "t21 真实 mount 与计划闭合（R2/P3/[0,2]/since21）",
+      "ok": true,
+      "detail": {
+        "mountEid": "evt_fbd863804fe7",
+        "rack": "R2",
+        "array": "P3",
+        "since": 21,
+        "depths": [
+          0,
+          2
+        ],
+        "observed": false
+      }
+    },
+    {
+      "name": "实际换位后保留 R1/D1 滞后边界 [1,3]，最晚边界 24（21+3），新层测温不冲销",
+      "ok": true,
+      "detail": {
+        "id": "LB-EP-evt_f16705-D1",
+        "array": "P3",
+        "rack": "R1",
+        "depth": 1,
+        "episodeId": "EP-evt_f16705",
+        "endedAt": 21,
+        "endReason": "move",
+        "lagRange": [
+          1,
+          3
+        ],
+        "horizon": {
+          "earliest": 22,
+          "latest": 24
+        },
+        "anchors": [
+          {
+            "type": "placement-end",
+            "at": 21,
+            "horizon": [
+              22,
+              24
+            ]
+          },
+          {
+            "type": "last-reading-end",
+            "at": 14,
+            "horizon": [
+              15,
+              17
+            ]
+          }
+        ],
+        "preserved": true,
+        "note": "换位/移出后 R1 深度1 的热滞后边界保留（1–3 分钟）；新工位测温不能冲销旧层暴露"
+      }
+    },
+    {
+      "name": "R1/D0 的滞后边界也随 episode 结束保留（最晚 22）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B7/D2 经 P3 暖机后 16 分钟在区实值判定合格",
+      "ok": true,
+      "detail": "qualified"
+    },
+    {
+      "name": "B7/D0 由 g2 独立链 + P3 重叠链共同覆盖且只计 0 层",
+      "ok": true,
+      "detail": [
+        "summary:g2",
+        "array:P3"
+      ]
+    },
+    {
+      "name": "检测到 R2/D0 同层双链重叠（不得跨层冒充）",
+      "ok": true,
+      "detail": [
+        {
+          "key": "R2#0",
+          "rack": "R2",
+          "depth": 0,
+          "a": {
+            "eid": "evt_c3bc4d2ecd22",
+            "chain": "summary:g2",
+            "from": 22,
+            "to": 28,
+            "lo": 32,
+            "hi": 35.5
+          },
+          "b": {
+            "eid": "evt_669c5c16ea00",
+            "chain": "array:P3",
+            "from": 25,
+            "to": 31,
+            "lo": 31.6,
+            "hi": 35.2
+          },
+          "overlapMinutes": 3,
+          "rule": "同层多链重叠只互为印证；不得跨深度充当独立监测"
+        }
+      ]
+    },
+    {
+      "name": "没有任何 R2/D2 的重叠顶层伪造",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "下一单凭据覆盖恰好 [0,2] 两个深度且 D2 带完整区间",
+      "ok": true,
+      "detail": [
+        {
+          "d": 0,
+          "q": 9
+        },
+        {
+          "d": 2,
+          "q": 16
+        }
+      ]
+    },
+    {
+      "name": "凭据不含旧组 A3 任何深度（两份订单没有被同时写成完成）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "领用方扫码经 handoff 二进制设备真实入库并关联凭据",
+      "ok": true,
+      "detail": [
+        {
+          "credentialId": "PK-20261208-002",
+          "at": 51,
+          "by": "陈立（领用方）",
+          "channel": "handoff-device",
+          "scanner": "HANDOFF-P9",
+          "refEid": "evt_28087725cb17",
+          "witness": true,
+          "eid": "evt_c1b77767284d",
+          "seq": 36,
+          "ts": "2026-12-08T06:25:17.669Z",
+          "kind": "scan"
+        }
+      ]
+    },
+    {
+      "name": "车间→验收台账同步按 eid 幂等推送",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "data": {
+          "merged": 36,
+          "seq": 41
+        }
+      }
+    },
+    {
+      "name": "验收端独立复核 B7 凭据全部检查通过（含扫码）",
+      "ok": true,
+      "detail": [
+        {
+          "name": "credential-exists",
+          "ok": true,
+          "detail": "PK-20261208-002"
+        },
+        {
+          "name": "depth-and-duration",
+          "ok": true,
+          "detail": [
+            {
+              "unit": "B7",
+              "depth": 0,
+              "status": "qualified",
+              "qualifiedMinutes": 9,
+              "required": 1,
+              "met": true
+            },
+            {
+              "unit": "B7",
+              "depth": 2,
+              "status": "qualified",
+              "qualifiedMinutes": 16,
+              "required": 16,
+              "met": true
+            }
+          ]
+        },
+        {
+          "name": "no-cross-depth-substitution",
+          "ok": true,
+          "detail": "所有实际读数的物理深度与凭据深度一致；重叠顶层样本未跨层冒用"
+        },
+        {
+          "name": "gaps-disclosed",
+          "ok": true,
+          "detail": "间歇/空档与条件范围已随凭据归档"
+        },
+        {
+          "name": "retest-traceable",
+          "ok": true,
+          "detail": [
+            "RT-B7-D2-cfg-r1"
+          ]
+        },
+        {
+          "name": "receiver-scanned",
+          "ok": true,
+          "detail": [
+            {
+              "by": "陈立（领用方）",
+              "channel": "handoff-device",
+              "at": 51,
+              "refEid": "evt_28087725cb17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "验收端复核旧组分段凭据通过",
+      "ok": true,
+      "detail": [
+        {
+          "name": "credential-exists",
+          "ok": true,
+          "detail": "PK-20261208-001"
+        },
+        {
+          "name": "depth-and-duration",
+          "ok": true,
+          "detail": [
+            {
+              "unit": "A3",
+              "depth": 0,
+              "status": "released",
+              "qualifiedMinutes": 4,
+              "required": 1,
+              "met": true
+            }
+          ]
+        },
+        {
+          "name": "no-cross-depth-substitution",
+          "ok": true,
+          "detail": "所有实际读数的物理深度与凭据深度一致；重叠顶层样本未跨层冒用"
+        },
+        {
+          "name": "gaps-disclosed",
+          "ok": true,
+          "detail": "间歇/空档与条件范围已随凭据归档"
+        },
+        {
+          "name": "retest-traceable",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "receiver-scanned",
+          "ok": true,
+          "detail": [
+            {
+              "by": "shift-a",
+              "channel": "handoff-device",
+              "at": 17,
+              "refEid": "evt_9c5c53a428ec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "中心+各站确认的新试件来件 C1 可按编号找回",
+      "ok": true,
+      "detail": {
+        "unit": "C1",
+        "rack": "R3",
+        "depths": [
+          0,
+          1,
+          2
+        ],
+        "qty": 1,
+        "ref": "IN-C1-20261208-01",
+        "centerConfirmed": true,
+        "stationConfirmed": true,
+        "confirmedBy": null,
+        "at": 1,
+        "provenance": {
+          "device": "rack-tag",
+          "boot": 6,
+          "position": 1
+        },
+        "eid": "evt_ecb63b386cc4",
+        "seq": 11,
+        "ts": "2026-12-08T06:25:18.048Z",
+        "kind": "receipt"
+      }
+    },
+    {
+      "name": "合成遮挡片 OC3 在位并覆盖 R3 深度[1,2]",
+      "ok": true,
+      "detail": [
+        {
+          "id": "OC3",
+          "rack": "R3",
+          "depths": [
+            1,
+            2
+          ],
+          "start": 2,
+          "end": null,
+          "ref": "evt_3443e78d01a1",
+          "stillPlaced": true
+        }
+      ]
+    },
+    {
+      "name": "新批次 D0 由 g3 [0,4] 实值先行通过",
+      "ok": true,
+      "detail": "qualified"
+    },
+    {
+      "name": "t10 扫描针 D1 实值 30.2–33.8 叠加开门且通道未启用 → 条件/越界，不闭合",
+      "ok": true,
+      "detail": "breached"
+    },
+    {
+      "name": "新批次计划时间账：12+3=15 置架，暖机至19，最深16分至35",
+      "ok": true,
+      "detail": {
+        "kind": "old",
+        "orderId": "O-NEW",
+        "orderLabel": "下一次办理：新试件 C1 整架独立核定（新现场配置）",
+        "unit": "C1",
+        "rack": "R3",
+        "toRack": "R3",
+        "targetRack": "R3",
+        "depths": [
+          1,
+          2
+        ],
+        "phase": "initial",
+        "decideAt": 12,
+        "placementMinutes": 3,
+        "warmupMinutes": 4,
+        "workloadMinutes": 16,
+        "placementAt": 15,
+        "warmupEnd": 19,
+        "readingStart": 19,
+        "readingEnd": 35,
+        "windowEnd": 90,
+        "feasibleWindow": true,
+        "pickupAt": 78,
+        "cutoff": 84,
+        "slackPickup": 43,
+        "feasible": true,
+        "constraints": [],
+        "covers": [
+          {
+            "unit": "C1",
+            "depth": 1,
+            "status": "breached",
+            "requiredMinutes": 14
+          },
+          {
+            "unit": "C1",
+            "depth": 2,
+            "status": "none",
+            "requiredMinutes": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "新批次阵列安排已下发并回执",
+      "ok": true,
+      "detail": "sent"
+    },
+    {
+      "name": "t15 占位变化（启用内层通道）真实 mount 闭合计划",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "D2 首轮 [27,29] 两分钟无扰动断头判为 missing-readings 并桥接，实得16分",
+      "ok": true,
+      "detail": {
+        "status": "qualified",
+        "gap": "missing-readings"
+      }
+    },
+    {
+      "name": "配置产生新修订 cfg-r2 且台账保留旧修订",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "阈值变化后自动开出 C1/D2 补测任务（threshold-band）",
+      "ok": true,
+      "detail": {
+        "id": "RT-C1-D2-cfg-r2",
+        "orderId": "O-NEW",
+        "unit": "C1",
+        "rack": "R3",
+        "depth": 2,
+        "reasonCode": "threshold-band",
+        "reason": "已有实值越过当前温区，旧暴露不能折算为合格驻留",
+        "blockers": [
+          "temperature-out-of-band"
+        ],
+        "requiredMinutes": 16,
+        "configRevision": "cfg-r2",
+        "status": "open",
+        "at": 19,
+        "eid": "evt_96a0d7e49823",
+        "seq": 33,
+        "ts": "2026-12-08T06:25:18.738Z",
+        "kind": "retest"
+      }
+    },
+    {
+      "name": "D1 区间 [32.2,34.6] 在新阈值下仍合格，无需补测",
+      "ok": true,
+      "detail": "qualified"
+    },
+    {
+      "name": "补测安排（第1次）下发阵列设备并记录",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "[46,50] 空档叠加开门 → conditional-gap（保守按最差切断，给条件范围）",
+      "ok": true,
+      "detail": {
+        "id": "GAP|R3|D2|46|50",
+        "rack": "R3",
+        "start": 46,
+        "end": 50,
+        "minutes": 4,
+        "classification": "conditional-gap",
+        "bridgeable": false,
+        "causes": [
+          {
+            "kind": "door",
+            "label": "R3 开门 [46,50]",
+            "ref": "evt_0fb645b9cda0"
+          }
+        ],
+        "adjudicated": null,
+        "conditionalRange": {
+          "gapMinutes": 4,
+          "unverifiedMinutes": 4,
+          "interpretations": [
+            {
+              "outcome": "missing-readings",
+              "label": "仅缺少读数，温区按前后实值延续",
+              "retain": false
+            },
+            {
+              "outcome": "worst-exposure",
+              "label": "空档内温度时限可能超界，须按最差空档重计",
+              "retain": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "开门切断后两段各6分钟均不足16 → 必须重新计时",
+      "ok": true,
+      "detail": {
+        "status": "insufficient",
+        "best": 6
+      }
+    },
+    {
+      "name": "补测安排（第2次，重新计时）生成新的阵列行程",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "干净补测满16分后补测任务闭环 done",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "R3/D2 移出后滞后边界保留 [2,5] → 最晚边界 80，不被新记录抹掉",
+      "ok": true,
+      "detail": {
+        "id": "LB-EP-evt_089bd1-D2",
+        "array": "P3",
+        "rack": "R3",
+        "depth": 2,
+        "episodeId": "EP-evt_089bd1",
+        "endedAt": 75,
+        "endReason": "removed",
+        "lagRange": [
+          2,
+          5
+        ],
+        "horizon": {
+          "earliest": 77,
+          "latest": 80
+        },
+        "anchors": [
+          {
+            "type": "placement-end",
+            "at": 75,
+            "horizon": [
+              77,
+              80
+            ]
+          },
+          {
+            "type": "last-reading-end",
+            "at": 74,
+            "horizon": [
+              76,
+              79
+            ]
+          }
+        ],
+        "preserved": true,
+        "note": "换位/移出后 R3 深度2 的热滞后边界保留（2–5 分钟）；新工位测温不能冲销旧层暴露"
+      }
+    },
+    {
+      "name": "新凭据 PK 签发且包含 C1 的 [0,1,2] 三个深度",
+      "ok": true,
+      "detail": "PK-20261208-001"
+    },
+    {
+      "name": "凭据 D2 归档了首轮越界、干净短断头、开门空档、两次补测与最终16分",
+      "ok": true,
+      "detail": {
+        "gaps": [
+          "conditional-gap",
+          "missing-readings"
+        ],
+        "evidenceGaps": [
+          "27-29:missing-readings",
+          "37-40:missing-readings",
+          "46-50:conditional-gap",
+          "56-58:missing-readings"
+        ],
+        "retests": [
+          "RT-C1-D2-cfg-r1",
+          "RT-C1-D2-cfg-r2"
+        ],
+        "q": 22
+      }
+    },
+    {
+      "name": "领用方周敏经扫码枪实际扫码确认（验收端离线期间由车间记录）",
+      "ok": true,
+      "detail": [
+        {
+          "credentialId": "PK-20261208-001",
+          "at": 77,
+          "by": "周敏（领用方）",
+          "channel": "handoff-device",
+          "scanner": "SCAN-H9",
+          "refEid": "evt_e0f44e979dc0",
+          "witness": true,
+          "eid": "evt_953c40b50daf",
+          "seq": 54,
+          "ts": "2026-12-08T06:25:20.120Z",
+          "kind": "scan"
+        }
+      ]
+    },
+    {
+      "name": "验收端重启后从 ledger.jsonl 恢复并补同步扫码/移出",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "重启后的验收端独立复核新凭据全部通过（深度一致/跨度/空档/重测/扫码）",
+      "ok": true,
+      "detail": [
+        {
+          "name": "credential-exists",
+          "ok": true,
+          "detail": "PK-20261208-001"
+        },
+        {
+          "name": "depth-and-duration",
+          "ok": true,
+          "detail": [
+            {
+              "unit": "C1",
+              "depth": 0,
+              "status": "qualified",
+              "qualifiedMinutes": 4,
+              "required": 1,
+              "met": true
+            },
+            {
+              "unit": "C1",
+              "depth": 1,
+              "status": "qualified",
+              "qualifiedMinutes": 14,
+              "required": 14,
+              "met": true
+            },
+            {
+              "unit": "C1",
+              "depth": 2,
+              "status": "qualified",
+              "qualifiedMinutes": 22,
+              "required": 16,
+              "met": true
+            }
+          ]
+        },
+        {
+          "name": "no-cross-depth-substitution",
+          "ok": true,
+          "detail": "所有实际读数的物理深度与凭据深度一致；重叠顶层样本未跨层冒用"
+        },
+        {
+          "name": "gaps-disclosed",
+          "ok": true,
+          "detail": "间歇/空档与条件范围已随凭据归档"
+        },
+        {
+          "name": "retest-traceable",
+          "ok": true,
+          "detail": [
+            "RT-C1-D0-cfg-r1",
+            "RT-C1-D1-cfg-r1",
+            "RT-C1-D2-cfg-r1",
+            "RT-C1-D2-cfg-r2"
+          ]
+        },
+        {
+          "name": "receiver-scanned",
+          "ok": true,
+          "detail": [
+            {
+              "by": "周敏（领用方）",
+              "channel": "handoff-device",
+              "at": 77,
+              "refEid": "evt_e0f44e979dc0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "同一凭据可追到实际读数的 device/boot/position 溯源",
+      "ok": true,
+      "detail": [
+        {
+          "d": 0,
+          "n": 1
+        },
+        {
+          "d": 1,
+          "n": 2
+        },
+        {
+          "d": 2,
+          "n": 6
+        }
+      ]
+    },
+    {
+      "name": "追溯链含真实置架与移出记录",
+      "ok": true,
+      "detail": {
+        "placements": [
+          2,
+          1,
+          1
+        ],
+        "removals": [
+          [
+            {
+              "array": "P3",
+              "rack": "R3",
+              "at": 75
+            }
+          ],
+          [
+            {
+              "array": "P3",
+              "rack": "R3",
+              "at": 75
+            }
+          ],
+          [
+            {
+              "array": "P3",
+              "rack": "R3",
+              "at": 75
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "act1": {
+    "title": "第一幕：两排既有试件与阵列调度",
+    "beats": [
+      "策略比较完成：现场已记录的 t21 R2 置架对应“下一单优先”路径。"
+    ],
+    "credentials": [
+      "PK-20261208-001",
+      "PK-20261208-002"
+    ],
+    "planComparison": {
+      "nextPriority": [
+        {
+          "kind": "next",
+          "orderId": "O-NEXT",
+          "rack": "R2",
+          "placementAt": 21,
+          "warmupEnd": 25,
+          "readingEnd": 41,
+          "slackPickup": 2,
+          "feasible": true,
+          "earliestAfterPrevious": null
+        },
+        {
+          "kind": "old",
+          "orderId": "O-OLD",
+          "rack": "R1",
+          "placementAt": 44,
+          "warmupEnd": 48,
+          "readingEnd": 64,
+          "slackPickup": null,
+          "feasible": false,
+          "earliestAfterPrevious": 64
+        }
+      ],
+      "oldPriority": [
+        {
+          "kind": "old",
+          "orderId": "O-OLD",
+          "rack": "R1",
+          "placementAt": 21,
+          "warmupEnd": 25,
+          "readingEnd": 41,
+          "slackPickup": null,
+          "feasible": true,
+          "earliestAfterPrevious": null
+        },
+        {
+          "kind": "next",
+          "orderId": "O-NEXT",
+          "rack": "R2",
+          "placementAt": 44,
+          "warmupEnd": 48,
+          "readingEnd": 64,
+          "slackPickup": -21,
+          "feasible": false,
+          "earliestAfterPrevious": 64
+        }
+      ],
+      "explanation": [
+        "决策时钟 18；阵列 P3 当前位于 R1（置架起点 2）。",
+        "按策略「下一单优先」：下班新到订单（B7，要求整架独立核定） → R2，需覆盖深度 [2]，最深读数跨度 16 分钟。",
+        "时间账：决策 18 + 实际摆放 3 = 置架 21；暖机 4（不计验收证据）→ 暖机结束 25；读数至 41。",
+        "距下架时点 43 余 2 分钟；阵列窗口结束 46。",
+        "本趟在同一工位的剩余摆放/暖机/读数跨度内可完成。",
+        "反向选择「旧组优先」时，下班新到订单（B7，要求整架独立核定） 的余段最早 64 才能读完，若前一趟占用阵列至 41，本趟最早完整读数结束为 64，超过窗口/下架/截止；余段只能等下一次新覆盖并重新计时。",
+        "两份订单不会被同时写成完成：只有实际取得暖机后在温区内的完整跨度并经引擎判定，才可出凭据；被让出的一方仅办理其独立已有的实物验收，余段重新计时。"
+      ]
+    },
+    "finalReport": {
+      "asOf": 51,
+      "configRevision": "cfg-r1",
+      "band": {
+        "min": 31,
+        "max": 36
+      },
+      "timeline": {
+        "mounts": [
+          {
+            "eid": "evt_f16705bac90d",
+            "seq": 13,
+            "rack": "R1",
+            "array": "P3",
+            "depths": [
+              0
+            ],
+            "since": 2,
+            "at": 2,
+            "observed": true
+          },
+          {
+            "eid": "evt_fbd863804fe7",
+            "seq": 26,
+            "rack": "R2",
+            "array": "P3",
+            "depths": [
+              0,
+              2
+            ],
+            "since": 21,
+            "at": 21,
+            "observed": false
+          }
+        ],
+        "episodes": [
+          {
+            "id": "EP-evt_f16705",
+            "array": "P3",
+            "rack": "R1",
+            "depths": [
+              0
+            ],
+            "start": 2,
+            "end": 21,
+            "endReason": "move",
+            "mountEid": "evt_f16705bac90d",
+            "observed": true,
+            "nextRack": "R2"
+          },
+          {
+            "id": "EP-evt_fbd863",
+            "array": "P3",
+            "rack": "R2",
+            "depths": [
+              0,
+              2
+            ],
+            "start": 21,
+            "end": 46,
+            "endReason": "removed",
+            "mountEid": "evt_fbd863804fe7",
+            "observed": false,
+            "nextRack": null
+          }
+        ],
+        "doors": [
+          {
+            "rack": "R1",
+            "start": 9,
+            "end": null,
+            "ref": "evt_23fe93341638",
+            "stillOpen": true
+          }
+        ],
+        "sheets": [
+          {
+            "id": "OC-R1-INNER",
+            "rack": "R1",
+            "depths": [
+              1,
+              2
+            ],
+            "start": 0,
+            "end": null,
+            "note": "合成遮挡片挡住 R1 内层回风，固定温度只见顶层 g1；1/2 层必须由可移动阵列实测",
+            "static": true
+          }
+        ],
+        "disturbances": [
+          {
+            "kind": "door",
+            "rack": "R1",
+            "start": 9,
+            "end": 51,
+            "ref": "evt_23fe93341638",
+            "label": "R1 开门后未关 [9,∞]"
+          },
+          {
+            "kind": "reposition",
+            "array": "P3",
+            "rack": "R1",
+            "start": 18,
+            "end": 21,
+            "boundaryAt": 21,
+            "toRack": "R2",
+            "ref": "evt_f16705bac90d",
+            "label": "P3 由 R1 换往 R2，换位完成点 21（即下一工位暖机起点）"
+          }
+        ],
+        "lagBoundaries": [
+          {
+            "id": "LB-EP-evt_f16705-D0",
+            "array": "P3",
+            "rack": "R1",
+            "depth": 0,
+            "episodeId": "EP-evt_f16705",
+            "endedAt": 21,
+            "endReason": "move",
+            "lagRange": [
+              0,
+              1
+            ],
+            "horizon": {
+              "earliest": 21,
+              "latest": 22
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 21,
+                "horizon": [
+                  21,
+                  22
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R1 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          {
+            "id": "LB-EP-evt_f16705-D1",
+            "array": "P3",
+            "rack": "R1",
+            "depth": 1,
+            "episodeId": "EP-evt_f16705",
+            "endedAt": 21,
+            "endReason": "move",
+            "lagRange": [
+              1,
+              3
+            ],
+            "horizon": {
+              "earliest": 22,
+              "latest": 24
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 21,
+                "horizon": [
+                  22,
+                  24
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 14,
+                "horizon": [
+                  15,
+                  17
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R1 深度1 的热滞后边界保留（1–3 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          {
+            "id": "LB-EP-evt_fbd863-D0",
+            "array": "P3",
+            "rack": "R2",
+            "depth": 0,
+            "episodeId": "EP-evt_fbd863",
+            "endedAt": 46,
+            "endReason": "removed",
+            "lagRange": [
+              0,
+              1
+            ],
+            "horizon": {
+              "earliest": 46,
+              "latest": 47
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 46,
+                "horizon": [
+                  46,
+                  47
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 31,
+                "horizon": [
+                  31,
+                  32
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R2 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          {
+            "id": "LB-EP-evt_fbd863-D2",
+            "array": "P3",
+            "rack": "R2",
+            "depth": 2,
+            "episodeId": "EP-evt_fbd863",
+            "endedAt": 46,
+            "endReason": "removed",
+            "lagRange": [
+              2,
+              5
+            ],
+            "horizon": {
+              "earliest": 48,
+              "latest": 51
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 46,
+                "horizon": [
+                  48,
+                  51
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 41,
+                "horizon": [
+                  43,
+                  46
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R2 深度2 的热滞后边界保留（2–5 分钟）；新工位测温不能冲销旧层暴露"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "orderId": "O-OLD",
+          "orderLabel": "既有旧组订单（A3 两排中的上排）",
+          "orderPolicy": null,
+          "acceptsSegmented": true,
+          "unit": "A3",
+          "rack": "R1",
+          "depth": 0,
+          "requiredMinutes": 1,
+          "status": "released",
+          "action": "none",
+          "blockers": [],
+          "evidence": [
+            {
+              "eid": "evt_a7734523d2e5",
+              "seq": 17,
+              "source": "summary",
+              "probe": "g1",
+              "rack": "R1",
+              "depth": 0,
+              "from": 2,
+              "to": 6,
+              "lo": 31.5,
+              "hi": 35.1,
+              "at": 6,
+              "inBand": true,
+              "breaches": [],
+              "acceptanceUsable": true,
+              "unusableReasons": [],
+              "episodeId": null,
+              "channelState": "fixed",
+              "provenance": {
+                "device": "summary",
+                "boot": 5,
+                "position": 1
+              }
+            }
+          ],
+          "runs": [
+            {
+              "id": "RUN-R1-D0-2",
+              "start": 2,
+              "end": 6,
+              "observedMinutes": 4,
+              "spanMinutes": 4,
+              "chains": [
+                "summary:g1"
+              ],
+              "episodeIds": [],
+              "intervals": [
+                {
+                  "from": 2,
+                  "to": 6
+                }
+              ],
+              "sampleEids": [
+                "evt_a7734523d2e5"
+              ],
+              "gaps": [],
+              "splitGaps": []
+            }
+          ],
+          "bestRun": {
+            "id": "RUN-R1-D0-2",
+            "start": 2,
+            "end": 6,
+            "observedMinutes": 4,
+            "spanMinutes": 4,
+            "intervals": [
+              {
+                "from": 2,
+                "to": 6
+              }
+            ],
+            "chains": [
+              "summary:g1"
+            ],
+            "episodeIds": [],
+            "sampleEids": [
+              "evt_a7734523d2e5"
+            ]
+          },
+          "allGaps": [],
+          "evidenceGaps": [],
+          "conditionalRanges": [],
+          "lagBoundary": {
+            "id": "LB-EP-evt_f16705-D0",
+            "array": "P3",
+            "rack": "R1",
+            "depth": 0,
+            "episodeId": "EP-evt_f16705",
+            "endedAt": 21,
+            "endReason": "move",
+            "lagRange": [
+              0,
+              1
+            ],
+            "horizon": {
+              "earliest": 21,
+              "latest": 22
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 21,
+                "horizon": [
+                  21,
+                  22
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R1 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          "release": {
+            "kind": "handoff",
+            "id": null,
+            "eid": "evt_9c5c53a428ec",
+            "at": 17,
+            "by": "shift-a",
+            "stage": "held"
+          },
+          "retests": [],
+          "openRetests": [],
+          "retention": "frozen",
+          "rationale": [
+            "已办理（带见证交接 evt_9c5c53），冻结当时区间与阵列，后续事件不回退"
+          ],
+          "asOf": 51
+        },
+        {
+          "orderId": "O-OLD",
+          "orderLabel": "既有旧组订单（A3 两排中的上排）",
+          "orderPolicy": null,
+          "acceptsSegmented": true,
+          "unit": "A3",
+          "rack": "R1",
+          "depth": 1,
+          "requiredMinutes": 14,
+          "status": "breached",
+          "action": "retest-full-run",
+          "blockers": [
+            "temperature-out-of-band",
+            "channel-not-enabled"
+          ],
+          "evidence": [
+            {
+              "eid": "evt_2d980d1d0f09",
+              "seq": 16,
+              "source": "array",
+              "probe": "P3",
+              "rack": "R1",
+              "depth": 1,
+              "from": 11,
+              "to": 14,
+              "lo": 29,
+              "hi": 33.6,
+              "at": 15,
+              "inBand": false,
+              "breaches": [
+                {
+                  "side": "low",
+                  "value": 29,
+                  "limit": 31
+                }
+              ],
+              "acceptanceUsable": false,
+              "unusableReasons": [
+                "depth-not-enabled-by-placement"
+              ],
+              "episodeId": "EP-evt_f16705",
+              "channelState": "scan-unconfigured",
+              "provenance": {
+                "device": "array",
+                "boot": 12,
+                "position": 1
+              }
+            }
+          ],
+          "runs": [],
+          "bestRun": null,
+          "allGaps": [],
+          "evidenceGaps": [],
+          "conditionalRanges": [],
+          "lagBoundary": {
+            "id": "LB-EP-evt_f16705-D1",
+            "array": "P3",
+            "rack": "R1",
+            "depth": 1,
+            "episodeId": "EP-evt_f16705",
+            "endedAt": 21,
+            "endReason": "move",
+            "lagRange": [
+              1,
+              3
+            ],
+            "horizon": {
+              "earliest": 22,
+              "latest": 24
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 21,
+                "horizon": [
+                  22,
+                  24
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 14,
+                "horizon": [
+                  15,
+                  17
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R1 深度1 的热滞后边界保留（1–3 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          "release": null,
+          "retests": [
+            {
+              "id": "RT-A3-D1-cfg-r1",
+              "orderId": "O-OLD",
+              "unit": "A3",
+              "rack": "R1",
+              "depth": 1,
+              "reasonCode": "coverage",
+              "reason": "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度",
+              "blockers": [
+                "no-reading"
+              ],
+              "requiredMinutes": 14,
+              "configRevision": "cfg-r1",
+              "status": "open",
+              "at": 0,
+              "eid": "evt_b4dbf43a0425",
+              "seq": 7,
+              "ts": "2026-12-08T06:25:16.649Z",
+              "kind": "retest"
+            }
+          ],
+          "openRetests": [
+            {
+              "id": "RT-A3-D1-cfg-r1",
+              "orderId": "O-OLD",
+              "unit": "A3",
+              "rack": "R1",
+              "depth": 1,
+              "reasonCode": "coverage",
+              "reason": "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度",
+              "blockers": [
+                "no-reading"
+              ],
+              "requiredMinutes": 14,
+              "configRevision": "cfg-r1",
+              "status": "open",
+              "at": 0,
+              "eid": "evt_b4dbf43a0425",
+              "seq": 7,
+              "ts": "2026-12-08T06:25:16.649Z",
+              "kind": "retest"
+            }
+          ],
+          "retention": "restart",
+          "rationale": [
+            "已有实值越过当前温区，旧暴露不能折算为合格驻留",
+            "深度当时未在 mount 启用配置内，扫描实值只构成条件范围",
+            "阵列已离开本工位，深度1滞后边界保留至 24；旧层未完成的驻留不得跨换位沿用"
+          ],
+          "asOf": 51
+        },
+        {
+          "orderId": "O-OLD",
+          "orderLabel": "既有旧组订单（A3 两排中的上排）",
+          "orderPolicy": null,
+          "acceptsSegmented": true,
+          "unit": "A3",
+          "rack": "R1",
+          "depth": 2,
+          "requiredMinutes": 16,
+          "status": "none",
+          "action": "await-coverage",
+          "blockers": [
+            "no-reading"
+          ],
+          "evidence": [],
+          "runs": [],
+          "bestRun": null,
+          "allGaps": [],
+          "evidenceGaps": [],
+          "conditionalRanges": [],
+          "lagBoundary": null,
+          "release": null,
+          "retests": [
+            {
+              "id": "RT-A3-D2-cfg-r1",
+              "orderId": "O-OLD",
+              "unit": "A3",
+              "rack": "R1",
+              "depth": 2,
+              "reasonCode": "coverage",
+              "reason": "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度",
+              "blockers": [
+                "no-reading"
+              ],
+              "requiredMinutes": 16,
+              "configRevision": "cfg-r1",
+              "status": "open",
+              "at": 0,
+              "eid": "evt_8e512adca8da",
+              "seq": 8,
+              "ts": "2026-12-08T06:25:16.658Z",
+              "kind": "retest"
+            }
+          ],
+          "openRetests": [
+            {
+              "id": "RT-A3-D2-cfg-r1",
+              "orderId": "O-OLD",
+              "unit": "A3",
+              "rack": "R1",
+              "depth": 2,
+              "reasonCode": "coverage",
+              "reason": "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度",
+              "blockers": [
+                "no-reading"
+              ],
+              "requiredMinutes": 16,
+              "configRevision": "cfg-r1",
+              "status": "open",
+              "at": 0,
+              "eid": "evt_8e512adca8da",
+              "seq": 8,
+              "ts": "2026-12-08T06:25:16.658Z",
+              "kind": "retest"
+            }
+          ],
+          "retention": "restart",
+          "rationale": [
+            "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度"
+          ],
+          "asOf": 51
+        },
+        {
+          "orderId": "O-NEXT",
+          "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+          "orderPolicy": null,
+          "acceptsSegmented": true,
+          "unit": "B7",
+          "rack": "R2",
+          "depth": 0,
+          "requiredMinutes": 1,
+          "status": "released",
+          "action": "none",
+          "blockers": [],
+          "evidence": [
+            {
+              "eid": "evt_c3bc4d2ecd22",
+              "seq": 28,
+              "source": "summary",
+              "probe": "g2",
+              "rack": "R2",
+              "depth": 0,
+              "from": 22,
+              "to": 28,
+              "lo": 32,
+              "hi": 35.5,
+              "at": 28,
+              "inBand": true,
+              "breaches": [],
+              "acceptanceUsable": true,
+              "unusableReasons": [],
+              "episodeId": null,
+              "channelState": "fixed",
+              "provenance": {
+                "device": "summary",
+                "boot": 5,
+                "position": 2
+              }
+            },
+            {
+              "eid": "evt_669c5c16ea00",
+              "seq": 32,
+              "source": "array",
+              "probe": "P3",
+              "rack": "R2",
+              "depth": 0,
+              "from": 25,
+              "to": 31,
+              "lo": 31.6,
+              "hi": 35.2,
+              "at": 41,
+              "inBand": true,
+              "breaches": [],
+              "acceptanceUsable": true,
+              "unusableReasons": [],
+              "episodeId": "EP-evt_fbd863",
+              "channelState": "array",
+              "provenance": {
+                "device": "array",
+                "boot": 12,
+                "position": 4
+              }
+            }
+          ],
+          "runs": [
+            {
+              "id": "RUN-R2-D0-22",
+              "start": 22,
+              "end": 31,
+              "observedMinutes": 9,
+              "spanMinutes": 9,
+              "chains": [
+                "summary:g2",
+                "array:P3"
+              ],
+              "episodeIds": [
+                "EP-evt_fbd863"
+              ],
+              "intervals": [
+                {
+                  "from": 22,
+                  "to": 31
+                }
+              ],
+              "sampleEids": [
+                "evt_c3bc4d2ecd22",
+                "evt_669c5c16ea00"
+              ],
+              "gaps": [],
+              "splitGaps": []
+            }
+          ],
+          "bestRun": {
+            "id": "RUN-R2-D0-22",
+            "start": 22,
+            "end": 31,
+            "observedMinutes": 9,
+            "spanMinutes": 9,
+            "intervals": [
+              {
+                "from": 22,
+                "to": 31
+              }
+            ],
+            "chains": [
+              "summary:g2",
+              "array:P3"
+            ],
+            "episodeIds": [
+              "EP-evt_fbd863"
+            ],
+            "sampleEids": [
+              "evt_c3bc4d2ecd22",
+              "evt_669c5c16ea00"
+            ]
+          },
+          "allGaps": [],
+          "evidenceGaps": [],
+          "conditionalRanges": [],
+          "lagBoundary": {
+            "id": "LB-EP-evt_fbd863-D0",
+            "array": "P3",
+            "rack": "R2",
+            "depth": 0,
+            "episodeId": "EP-evt_fbd863",
+            "endedAt": 46,
+            "endReason": "removed",
+            "lagRange": [
+              0,
+              1
+            ],
+            "horizon": {
+              "earliest": 46,
+              "latest": 47
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 46,
+                "horizon": [
+                  46,
+                  47
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 31,
+                "horizon": [
+                  31,
+                  32
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R2 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          "release": {
+            "kind": "credential",
+            "id": "PK-20261208-002",
+            "eid": "evt_6035ec9332a1",
+            "at": 51,
+            "by": "workshop"
+          },
+          "retests": [],
+          "openRetests": [],
+          "retention": "frozen",
+          "rationale": [
+            "已办理（凭据 PK-20261208-002），冻结当时区间与阵列，后续事件不回退"
+          ],
+          "asOf": 51
+        },
+        {
+          "orderId": "O-NEXT",
+          "orderLabel": "下班新到订单（B7，要求整架独立核定）",
+          "orderPolicy": null,
+          "acceptsSegmented": true,
+          "unit": "B7",
+          "rack": "R2",
+          "depth": 2,
+          "requiredMinutes": 16,
+          "status": "released",
+          "action": "none",
+          "blockers": [],
+          "evidence": [
+            {
+              "eid": "evt_aa349f3e2714",
+              "seq": 29,
+              "source": "array",
+              "probe": "P3",
+              "rack": "R2",
+              "depth": 2,
+              "from": 25,
+              "to": 33,
+              "lo": 32.1,
+              "hi": 35.4,
+              "at": 41,
+              "inBand": true,
+              "breaches": [],
+              "acceptanceUsable": true,
+              "unusableReasons": [],
+              "episodeId": "EP-evt_fbd863",
+              "channelState": "array",
+              "provenance": {
+                "device": "array",
+                "boot": 12,
+                "position": 2
+              }
+            },
+            {
+              "eid": "evt_7b616558f544",
+              "seq": 30,
+              "source": "array",
+              "probe": "P3",
+              "rack": "R2",
+              "depth": 2,
+              "from": 33,
+              "to": 41,
+              "lo": 31.8,
+              "hi": 35.9,
+              "at": 41,
+              "inBand": true,
+              "breaches": [],
+              "acceptanceUsable": true,
+              "unusableReasons": [],
+              "episodeId": "EP-evt_fbd863",
+              "channelState": "array",
+              "provenance": {
+                "device": "array",
+                "boot": 12,
+                "position": 3
+              }
+            }
+          ],
+          "runs": [
+            {
+              "id": "RUN-R2-D2-25",
+              "start": 25,
+              "end": 41,
+              "observedMinutes": 16,
+              "spanMinutes": 16,
+              "chains": [
+                "array:P3"
+              ],
+              "episodeIds": [
+                "EP-evt_fbd863"
+              ],
+              "intervals": [
+                {
+                  "from": 25,
+                  "to": 41
+                }
+              ],
+              "sampleEids": [
+                "evt_aa349f3e2714",
+                "evt_7b616558f544"
+              ],
+              "gaps": [],
+              "splitGaps": []
+            }
+          ],
+          "bestRun": {
+            "id": "RUN-R2-D2-25",
+            "start": 25,
+            "end": 41,
+            "observedMinutes": 16,
+            "spanMinutes": 16,
+            "intervals": [
+              {
+                "from": 25,
+                "to": 41
+              }
+            ],
+            "chains": [
+              "array:P3"
+            ],
+            "episodeIds": [
+              "EP-evt_fbd863"
+            ],
+            "sampleEids": [
+              "evt_aa349f3e2714",
+              "evt_7b616558f544"
+            ]
+          },
+          "allGaps": [],
+          "evidenceGaps": [],
+          "conditionalRanges": [],
+          "lagBoundary": {
+            "id": "LB-EP-evt_fbd863-D2",
+            "array": "P3",
+            "rack": "R2",
+            "depth": 2,
+            "episodeId": "EP-evt_fbd863",
+            "endedAt": 46,
+            "endReason": "removed",
+            "lagRange": [
+              2,
+              5
+            ],
+            "horizon": {
+              "earliest": 48,
+              "latest": 51
+            },
+            "anchors": [
+              {
+                "type": "placement-end",
+                "at": 46,
+                "horizon": [
+                  48,
+                  51
+                ]
+              },
+              {
+                "type": "last-reading-end",
+                "at": 41,
+                "horizon": [
+                  43,
+                  46
+                ]
+              }
+            ],
+            "preserved": true,
+            "note": "换位/移出后 R2 深度2 的热滞后边界保留（2–5 分钟）；新工位测温不能冲销旧层暴露"
+          },
+          "release": {
+            "kind": "credential",
+            "id": "PK-20261208-002",
+            "eid": "evt_6035ec9332a1",
+            "at": 51,
+            "by": "workshop"
+          },
+          "retests": [
+            {
+              "id": "RT-B7-D2-cfg-r1",
+              "orderId": "O-NEXT",
+              "unit": "B7",
+              "rack": "R2",
+              "depth": 2,
+              "reasonCode": "coverage",
+              "reason": "尚无该深度的有效覆盖，需调入阵列并完成暖机+完整读数跨度",
+              "blockers": [
+                "no-reading"
+              ],
+              "requiredMinutes": 16,
+              "configRevision": "cfg-r1",
+              "status": "done",
+              "at": 41,
+              "eid": "evt_997d92ec2d23",
+              "seq": 31,
+              "ts": "2026-12-08T06:25:17.311Z",
+              "kind": "retest",
+              "doneAt": 41,
+              "note": "最新现场判定已满足资格跨度",
+              "update": true
+            }
+          ],
+          "openRetests": [],
+          "retention": "frozen",
+          "rationale": [
+            "已办理（凭据 PK-20261208-002），冻结当时区间与阵列，后续事件不回退"
+          ],
+          "asOf": 51
+        }
+      ],
+      "overlaps": [
+        {
+          "key": "R2#0",
+          "rack": "R2",
+          "depth": 0,
+          "a": {
+            "eid": "evt_c3bc4d2ecd22",
+            "chain": "summary:g2",
+            "from": 22,
+            "to": 28,
+            "lo": 32,
+            "hi": 35.5
+          },
+          "b": {
+            "eid": "evt_669c5c16ea00",
+            "chain": "array:P3",
+            "from": 25,
+            "to": 31,
+            "lo": 31.6,
+            "hi": 35.2
+          },
+          "overlapMinutes": 3,
+          "rule": "同层多链重叠只互为印证；不得跨深度充当独立监测"
+        }
+      ],
+      "conditionalIntervals": [
+        {
+          "kind": "door",
+          "rack": "R1",
+          "label": "R1 开门后未关 [9,∞]",
+          "start": 9,
+          "end": 51
+        },
+        {
+          "kind": "reposition",
+          "rack": "R1",
+          "label": "P3 由 R1 换往 R2，换位完成点 21（即下一工位暖机起点）",
+          "start": 18,
+          "end": 21
+        }
+      ],
+      "lagBoundaries": [
+        {
+          "id": "LB-EP-evt_f16705-D0",
+          "array": "P3",
+          "rack": "R1",
+          "depth": 0,
+          "episodeId": "EP-evt_f16705",
+          "endedAt": 21,
+          "endReason": "move",
+          "lagRange": [
+            0,
+            1
+          ],
+          "horizon": {
+            "earliest": 21,
+            "latest": 22
+          },
+          "anchors": [
+            {
+              "type": "placement-end",
+              "at": 21,
+              "horizon": [
+                21,
+                22
+              ]
+            }
+          ],
+          "preserved": true,
+          "note": "换位/移出后 R1 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+        },
+        {
+          "id": "LB-EP-evt_f16705-D1",
+          "array": "P3",
+          "rack": "R1",
+          "depth": 1,
+          "episodeId": "EP-evt_f16705",
+          "endedAt": 21,
+          "endReason": "move",
+          "lagRange": [
+            1,
+            3
+          ],
+          "horizon": {
+            "earliest": 22,
+            "latest": 24
+          },
+          "anchors": [
+            {
+              "type": "placement-end",
+              "at": 21,
+              "horizon": [
+                22,
+                24
+              ]
+            },
+            {
+              "type": "last-reading-end",
+              "at": 14,
+              "horizon": [
+                15,
+                17
+              ]
+            }
+          ],
+          "preserved": true,
+          "note": "换位/移出后 R1 深度1 的热滞后边界保留（1–3 分钟）；新工位测温不能冲销旧层暴露"
+        },
+        {
+          "id": "LB-EP-evt_fbd863-D0",
+          "array": "P3",
+          "rack": "R2",
+          "depth": 0,
+          "episodeId": "EP-evt_fbd863",
+          "endedAt": 46,
+          "endReason": "removed",
+          "lagRange": [
+            0,
+            1
+          ],
+          "horizon": {
+            "earliest": 46,
+            "latest": 47
+          },
+          "anchors": [
+            {
+              "type": "placement-end",
+              "at": 46,
+              "horizon": [
+                46,
+                47
+              ]
+            },
+            {
+              "type": "last-reading-end",
+              "at": 31,
+              "horizon": [
+                31,
+                32
+              ]
+            }
+          ],
+          "preserved": true,
+          "note": "换位/移出后 R2 深度0 的热滞后边界保留（0–1 分钟）；新工位测温不能冲销旧层暴露"
+        },
+        {
+          "id": "LB-EP-evt_fbd863-D2",
+          "array": "P3",
+          "rack": "R2",
+          "depth": 2,
+          "episodeId": "EP-evt_fbd863",
+          "endedAt": 46,
+          "endReason": "removed",
+          "lagRange": [
+            2,
+            5
+          ],
+          "horizon": {
+            "earliest": 48,
+            "latest": 51
+          },
+          "anchors": [
+            {
+              "type": "placement-end",
+              "at": 46,
+              "horizon": [
+                48,
+                51
+              ]
+            },
+            {
+              "type": "last-reading-end",
+              "at": 41,
+              "horizon": [
+                43,
+                46
+              ]
+            }
+          ],
+          "preserved": true,
+          "note": "换位/移出后 R2 深度2 的热滞后边界保留（2–5 分钟）；新工位测温不能冲销旧层暴露"
+        }
+      ],
+      "counts": {
+        "requirements": 5,
+        "qualified": 0,
+        "released": 3,
+        "preaccepted": 0,
+        "pending": 2,
+        "retestOpen": 2,
+        "gaps": 0,
+        "worstGaps": 0,
+        "lagBoundaries": 4,
+        "overlaps": 1
+      }
+    },
+    "summary": {
+      "oldCredential": "PK-20261208-001",
+      "nextCredential": "PK-20261208-002",
+      "oldOpenRetests": [
+        "RT-A3-D1-cfg-r1",
+        "RT-A3-D2-cfg-r1"
+      ],
+      "wsSeq": 36
+    }
+  },
+  "act2": {
+    "title": "第二幕：新批次 C1 全流程",
+    "beats": [
+      "验收端已停止（模拟一端失联）；车间端继续完成凭据与扫码。"
+    ],
+    "credential": "PK-20261208-001",
+    "traceChecks": [
+      {
+        "name": "credential-exists",
+        "ok": true,
+        "detail": "PK-20261208-001"
+      },
+      {
+        "name": "depth-and-duration",
+        "ok": true,
+        "detail": [
+          {
+            "unit": "C1",
+            "depth": 0,
+            "status": "qualified",
+            "qualifiedMinutes": 4,
+            "required": 1,
+            "met": true
+          },
+          {
+            "unit": "C1",
+            "depth": 1,
+            "status": "qualified",
+            "qualifiedMinutes": 14,
+            "required": 14,
+            "met": true
+          },
+          {
+            "unit": "C1",
+            "depth": 2,
+            "status": "qualified",
+            "qualifiedMinutes": 22,
+            "required": 16,
+            "met": true
+          }
+        ]
+      },
+      {
+        "name": "no-cross-depth-substitution",
+        "ok": true,
+        "detail": "所有实际读数的物理深度与凭据深度一致；重叠顶层样本未跨层冒用"
+      },
+      {
+        "name": "gaps-disclosed",
+        "ok": true,
+        "detail": "间歇/空档与条件范围已随凭据归档"
+      },
+      {
+        "name": "retest-traceable",
+        "ok": true,
+        "detail": [
+          "RT-C1-D0-cfg-r1",
+          "RT-C1-D1-cfg-r1",
+          "RT-C1-D2-cfg-r1",
+          "RT-C1-D2-cfg-r2"
+        ]
+      },
+      {
+        "name": "receiver-scanned",
+        "ok": true,
+        "detail": [
+          {
+            "by": "周敏（领用方）",
+            "channel": "handoff-device",
+            "at": 77,
+            "refEid": "evt_e0f44e979dc0"
+          }
+        ]
+      }
+    ],
+    "trace": {
+      "credentialId": "PK-20261208-001",
+      "scannedBy": [
+        {
+          "by": "周敏（领用方）",
+          "channel": "handoff-device",
+          "at": 77,
+          "scanner": "SCAN-H9"
+        }
+      ],
+      "items": [
+        {
+          "depth": 0,
+          "status": "qualified",
+          "required": 1,
+          "qualified": 4,
+          "ranges": [
+            "[0,4] 32.2~34.8"
+          ],
+          "gaps": [],
+          "retests": [
+            "RT-C1-D0-cfg-r1"
+          ]
+        },
+        {
+          "depth": 1,
+          "status": "qualified",
+          "required": 14,
+          "qualified": 14,
+          "ranges": [
+            "[7,10] 30.2~33.8(不计入)",
+            "[19,33] 32.2~34.6"
+          ],
+          "gaps": [],
+          "retests": [
+            "RT-C1-D1-cfg-r1"
+          ]
+        },
+        {
+          "depth": 2,
+          "status": "qualified",
+          "required": 16,
+          "qualified": 22,
+          "ranges": [
+            "[19,27] 32.4~35.2(不计入)",
+            "[29,37] 31.8~35.6(不计入)",
+            "[40,46] 32.5~34.7",
+            "[50,56] 32.3~34.8",
+            "[58,66] 32.4~34.9",
+            "[66,74] 32.1~34.8"
+          ],
+          "gaps": [
+            "[46,50] conditional-gap",
+            "[56,58] missing-readings"
+          ],
+          "retests": [
+            "RT-C1-D2-cfg-r1",
+            "RT-C1-D2-cfg-r2"
+          ]
+        }
+      ],
+      "lagBoundaries": [
+        {
+          "rack": "R3",
+          "depth": 0,
+          "range": [
+            0,
+            1
+          ],
+          "latest": 16
+        },
+        {
+          "rack": "R3",
+          "depth": 1,
+          "range": [
+            1,
+            3
+          ],
+          "latest": 18
+        },
+        {
+          "rack": "R3",
+          "depth": 0,
+          "range": [
+            0,
+            1
+          ],
+          "latest": 76
+        },
+        {
+          "rack": "R3",
+          "depth": 1,
+          "range": [
+            1,
+            3
+          ],
+          "latest": 78
+        },
+        {
+          "rack": "R3",
+          "depth": 2,
+          "range": [
+            2,
+            5
+          ],
+          "latest": 80
+        }
+      ]
+    }
+  }
+}

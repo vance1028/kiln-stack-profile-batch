@@ -7,6 +7,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "bench": "node tools/bench.mjs"
-  }
+    "bench": "node tools/bench.mjs",
+    "scenario": "node tools/scenario.mjs",
+    "start": "node src/server.mjs --with-bench",
+    "serve": "node src/server.mjs"
+  },
+  "type": "module"
 }
